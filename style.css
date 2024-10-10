@@ -31,6 +31,7 @@ header {
 }
 .logo a:hover {
     color: #ff6600;
+    transition: color 0.3s ease;
 }
 
 .nav-links {
@@ -115,7 +116,7 @@ header {
 }
 
 /* Overlay */
-#hero .btn:after {
+#hero .btn::after {
     content: '';
     background: inherit;
     border-radius: inherit;
@@ -148,7 +149,7 @@ header {
     font-size: 1.2rem;
     max-width: 800px;
     margin: 0 auto 40px auto;
-    color: #B9BBBE; /* Light gray for body text */
+    color: #FFF; /* Light gray for body text */
 }
 
 .project-grid {
@@ -165,11 +166,43 @@ header {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+    --offset: 3px;
 }
 
 .project-card:hover {
+    --offset: 3px;
     transform: translateY(-5px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.project-card::before { 
+    content: '';
+    background: conic-gradient(transparent 270deg, #ff6600, transparent);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    aspect-ratio: 1;
+    width: 100%;
+    animation: rotateBorder 2s linear infinite;
+    z-index: -1;
+}
+
+/* Overlay */
+.project-card::after {
+    content: '';
+    background: inherit;
+    border-radius: inherit;
+    position: absolute;
+    inset: var(--offset);
+    height: calc(100% - 2 * var(--offset));
+    width: calc(100% - 2 * var(--offset));
+    z-index: -1;
 }
 
 .project-card h3 {
@@ -347,6 +380,68 @@ footer {
     color: #FFFFFF; /* White footer text */
     font-size: 1rem;
 }
+
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #ff6600;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-description {
+    font-size: 1.2rem;
+    color: #CCCCCC;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.experience-entry {
+    background-color: #40444B;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-entry:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.job-title {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.company-details {
+    font-size: 1.1rem;
+    color: #CCCCCC;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.job-description {
+    font-size: 1rem;
+    color: #FFFFFF;
+    text-align: left;
+    padding-left: 10px;
+    list-style-type: disc;
+}
+
 
 /* Animations */
 @keyframes fadeIn {
