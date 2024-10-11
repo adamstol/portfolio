@@ -4,8 +4,13 @@
     box-sizing: border-box;
 }
 
+::-webkit-scrollbar {
+    display: none; /* Hides the scrollbar */
+}
+
 html {
     scroll-behavior: smooth;
+    scrollbar-width: none;
 }
 
 body {
@@ -13,6 +18,7 @@ body {
     background-color: #2C2F33; /* Dark background */
     color: #FFFFFF; /* White text for readability */
     line-height: 1.6;
+    -ms-overflow-style: none;
 }
 
 header {
@@ -34,6 +40,17 @@ header {
     width: 85%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.logo {
+    color: #FFF; /* Orange */
+    font-size: 2rem;
+    text-decoration: none;
+    font-weight: 700;
+}
+.logo:hover {
+    color: #ff6600;
+    transition: color 0.3s ease;
 }
 
 .logo a {
@@ -383,7 +400,18 @@ a[href^="mailto:"] {
 }
 
 .social-links a:hover {
-    color: #ff6600; /* Orange on hover */
+    transform: translateY(-10px);
+    transition: transform 0.2s;
+}
+
+.social-links img {
+    width: 60px;  /* Image width */
+    height: 60px; /* Image height */
+    transition: transform 0.2s ease-in-out; /* Ensures smooth animation */
+}
+
+.social-links a:hover img {
+    transform: translateY(-10px); /* Move the image 10px up */
 }
 
 footer {
@@ -409,7 +437,6 @@ footer {
     font-size: 2.5rem;
     color: #ff6600;
     margin-bottom: 40px;
-    text-transform: uppercase;
     letter-spacing: 1px;
 }
 

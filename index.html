@@ -12,7 +12,15 @@
 <body>
     <header id="header">
         <div class="containertop">
-            <h1 class="logo"><a href="#">Adam Stolnits</a></h1>
+            <h1 class="logo" onclick="audio.play();">Adam Stolnits</h1>
+            <script type="text/javascript">
+                const audio = new Audio();
+                audio.src = "./audios/Secret.mp4"
+            </script>
+            <script type="text/javascript">
+                const audio2 = new Audio();
+                audio2.src = "./audios/Button.mp4"
+            </script>
             <nav>
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
@@ -29,7 +37,7 @@
     <section id="hero">
         <div class="container">
             <h2>Hey, I'm Adam!</h2>
-            <p>A software engineer making a real impact on the world.</p>
+            <p>A software engineer aspiring to make a real impact on the world.</p>
             <a href="#projects">
                 <button class="btn">View My Projects</button>
             </a>
@@ -40,12 +48,12 @@
         <div class="container">
             <h2>About Me</h2>
             <p>I'm a third year student at York University and I've been programming for over eight years. My goal to become a software engineer stems from my passion to help others. Since I started programming, I became a leader in my community by becoming the president of my university's biggest technology club, the Computing Students Hub.</p>
-            <p>Currently, I am working as a Software Engineer Intern at Kyndryl. Internships have given me the chance to learn so much, both in terms of technical skills and connecting with others, helping me grow as a programmer and as a person. I am currently looking for a Summer 2025 internship at a company looking to make big changes in the world.</p>
-            <p>Please take a moment to look over my experiences, projects, and skills below! Don't hestiate to contact me over email or LinkedIn. Thank you.</p>
+            <p>Currently, I am working as a Software Engineer Intern at Kyndryl. Internships have given me the chance to learn so much, both in terms of technical skills and connecting with others, helping me grow as a programmer and as a person. I am currently looking for a Summer 2025 internship at a company looking to make big changes around the world.</p>
+            <p>Please take a moment to look over my experiences, projects, and skills below! Don't hestiate to contact me over <a href="mailto:adamstolnits@gmail.com" style="color:#FFF">email</a> or <a href="https://linkedin.com/in/adam-stolnits" target="_blank" style="color:#FFF">LinkedIn</a>. Thank you.</p>
         </div>
     </section>
     
-    <section id="experience" class="section">
+    <section id="experience" class="section" onclick="audio2.play();">
         <div class="container">
             <h2 class="section-title">Experience</h2>
     
@@ -67,7 +75,7 @@
                     <li>Contributed to designing email templates in HTML/CSS for payment receipts.</li>
                 </ul>
             </div>
-    
+
             <div class="experience-entry">
                 <h3 class="job-title">Software Engineer Intern</h3>
                 <span class="company-details">York University, Faculty of Health Leadership & Learning Network - Toronto, ON | Sept. 2023 – Apr. 2024</span>
@@ -144,7 +152,7 @@
         </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="skills" class="section" onclick="audio2.play();">
         <div class="container">
             <h2>Languages</h2>
             <div class="skills-grid">
@@ -158,7 +166,7 @@
         </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="skills" class="section" onclick="audio2.play();">
         <div class="container">
             <h2>Skills</h2>
             <div class="skills-grid">
@@ -182,10 +190,9 @@
         <div class="container">
             <h2>Contact</h2>
             <p>Feel free to reach out to me at <a href="mailto:adamstolnits@gmail.com">adamstolnits@gmail.com</a> or connect via my social links below.</p>
-            <div class="social-links">
-                <a href="https://github.com/adamstol" target="_blank">GitHub</a>
-                <a href="https://linkedin.com/in/adam-stolnits" target="_blank">LinkedIn</a>
-                <a href="Adam Stolnits Resume.pdf" download>Resume</a>
+            <div class="social-links a">
+                <a href="https://github.com/adamstol" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub Logo" style="width:60px; height:60px;"></a>
+                <a href="https://linkedin.com/in/adam-stolnits" target="_blank"> <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn Logo" style="width:60px; height:60px;"></a>
             </div>
         </div>
     </section>
