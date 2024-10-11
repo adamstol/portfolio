@@ -131,6 +131,7 @@ header {
     text-decoration: none;
     overflow: hidden;
     z-index: 2;
+    cursor: pointer;
 }
 #hero .btn::before { 
     content: '';
@@ -143,6 +144,7 @@ header {
     width: 100%;
     animation: rotateBorder 2s linear infinite;
     z-index: -1;
+    cursor: pointer;
 }
 
 /* Overlay */
@@ -208,6 +210,7 @@ header {
     overflow: hidden;
     position: relative;
     z-index: 2;
+    cursor: pointer;
 }
 
 .project-card::before { 
