@@ -66,7 +66,7 @@
     const phrases = [
         'software engineer.',
         'full stack web · applied AI · systems.',
-        'ex-Kyndryl AI/ML dev intern.',
+        'ex-Kyndryl software engineer intern.',
         'hackathon organizer.',
         'open to new grad SWE roles.'
     ];
