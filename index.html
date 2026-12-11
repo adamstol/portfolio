@@ -3,224 +3,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adam Stolnits' Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Adam Stolnits · Software Engineer</title>
+    <meta name="description" content="Adam Stolnits, software engineer. Full stack web, applied AI, systems. Open to new grad SWE roles.">
+    <meta name="theme-color" content="#0c0a09">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
     <header id="header">
-        <div class="containertop">
-            <h1 class="logo" onclick="audio.play();">Adam Stolnits</h1>
-            <script type="text/javascript">
-                const audio = new Audio();
-                audio.src = "./audios/Secret.mp4"
-            </script>
-            <script type="text/javascript">
-                const audio2 = new Audio();
-                audio2.src = "./audios/Button.mp4"
-            </script>
+        <div class="nav-wrap">
+            <button class="logo" id="logo" type="button" title="psst, click me">
+                <span class="logo-prompt">adam@stolnits</span><span class="logo-dim">:</span><span class="logo-path">~</span><span class="logo-dim">$</span><span class="logo-cur"></span>
+            </button>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
             <nav>
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="Adam Stolnits Resume.pdf" download>Resume</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">./about</a></li>
+                    <li><a href="#experience">./experience</a></li>
+                    <li><a href="#projects">./projects</a></li>
+                    <li><a href="#stack">./stack</a></li>
+                    <li><a href="#contact">./contact</a></li>
+                    <li><a class="nav-resume" href="Adam Stolnits Resume.pdf" download>resume.pdf ↓</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <section id="hero">
-        <div class="container">
-            <h2>Hey, I'm Adam!</h2>
-            <p>A software engineer aspiring to make a real impact on the world.</p>
-            <a href="#projects">
-                <button class="btn">View My Projects</button>
-            </a>
-        </div>
-    </section>
-
-    <section id="about" class="section">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>I'm a fourth year student at York University and I've been programming for over eight years. My goal to become a software engineer stems from my passion to help others. Since I started programming, I became a leader in my community by becoming the president of my university's biggest technology club, the Computing Students Hub.</p>
-            <p>Currently, I am working as a AL/ML Developer Intern at Kyndryl. Internships have given me the chance to learn so much, both in terms of technical skills and connecting with others, helping me grow as a programmer and as a person. I am currently looking for a Summer 2026 internship at a company looking to make big changes around the world.</p>
-            <p>Please take a moment to look over my experiences, projects, and skills below! Don't hestiate to contact me over <a href="mailto:adamstolnits@gmail.com" style="color:#FFF">email</a> or <a href="https://linkedin.com/in/adam-stolnits" target="_blank" style="color:#FFF">LinkedIn</a>. Thank you.</p>
-        </div>
-    </section>
-    
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-    
-            <div class="experience-entry" onclick="audio2.play();">
-                <h3 class="job-title">AI/ML Developer Intern</h3>
-                <span class="company-details">Kyndryl - Toronto, ON | Apr. 2025 – Dec. 2025</span>
-                <ul class="job-description">
-                    <li>Streamlined application processes by integrating LLMs for document validation and data extraction using OCR models, Python, and Azure, resulting in a 40% improvement in overall application process speed.</li>
-                    <li>Developed an application to consolidate multiple forms into a single template using Meta Llama, Python, TensorFlow, and PyTorch, improving operational efficiency by 66%.</li>
-                    <li>Engineered an internal management software using Python, PowerFx, and SQL to optimize hour allocation of more than 300 workers and managing high-potential deals across client companies</li>
-                </ul>
+    <main>
+        <!-- ============ HERO ============ -->
+        <section id="hero">
+            <div class="heat" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <p class="hello">HELLO WORLD, I'M</p>
+                <h1 class="molten" data-text="ADAM STOLNITS">ADAM STOLNITS</h1>
+                <div class="hero-bar" aria-hidden="true"></div>
+                <p class="typed-line"><span class="typed-gt">&gt;</span> <span id="typed"></span><span class="caret"></span></p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn-fire">view my projects</a>
+                    <a href="Adam Stolnits Resume.pdf" class="btn-ghost" download>download resume</a>
+                </div>
             </div>
+            <a href="#about" class="scroll-hint" aria-label="Scroll to about">scroll<span>↓</span></a>
+        </section>
 
-            <div class="experience-entry" onclick="audio2.play();">
-                <h3 class="job-title">Software Engineer Intern</h3>
-                <span class="company-details">Kyndryl - Toronto, ON | Sept. 2024 – Apr. 2025</span>
-                <ul class="job-description">
-                    <li>Engineered an internal employee management software using PowerFx and SQL to optimize hour allocation of more than 300 workers across client companies.</li>
-                    <li>Integrated features to handle high-potential deals with Python boosting closing accuracy by 40%.</li>
-                    <li>Improved threat analysis processes using Sentinel, reducing SOC incident response times by 25%.</li>
-                </ul>
-            </div>
-    
-            <div class="experience-entry" onclick="audio2.play();">
-                <h3 class="job-title">Software Engineer Intern</h3>
-                <span class="company-details">GoEasy - Mississauga, ON | May 2024 – Sept. 2024</span>
-                <ul class="job-description">
-                    <li>Automated sending emails for approved loans through Salesforce Marketing Cloud using Java and Spring Boot to over 1,000,000 Canadians.</li>
-                    <li>Created a Client API to securely store data into Microsoft SQL Databases for over 50,000 mobile users.</li>
-                    <li>Built a validation framework in Java to improve input data accuracy by 30% on all GoEasy services.</li>
-                    <li>Contributed to designing email templates in HTML/CSS for payment receipts.</li>
-                </ul>
+        <!-- ============ ABOUT / TERMINAL ============ -->
+        <section id="about" class="section">
+            <h2 class="sec-title reveal"><span>WHOAMI</span></h2>
+
+            <div class="terminal reveal">
+                <div class="term-bar">
+                    <i class="tl red"></i><i class="tl yellow"></i><i class="tl green"></i>
+                    <span class="term-title">adam@portfolio · zsh</span>
+                </div>
+                <div class="term-body" id="termBody">
+                    <div class="tline"><span class="p">adam@portfolio</span><span class="d">:</span><span class="y">~</span><span class="d">$</span> <span class="c">whoami</span></div>
+                    <div class="tline out">Adam Stolnits · software engineer · York University</div>
+                    <div class="tline"><span class="p">adam@portfolio</span><span class="d">:</span><span class="y">~</span><span class="d">$</span> <span class="c">cat ./focus</span></div>
+                    <div class="tline out">full stack web  ·  applied AI  ·  systems</div>
+                    <div class="tline"><span class="p">adam@portfolio</span><span class="d">:</span><span class="y">~</span><span class="d">$</span> <span class="c">cat ./status</span></div>
+                    <div class="tline ok">● open to new grad opportunities</div>
+                    <div class="tline"><span class="p">adam@portfolio</span><span class="d">:</span><span class="y">~</span><span class="d">$</span> <span class="c">cat ./motto</span></div>
+                    <div class="tline out">learning something new every day.</div>
+                    <div class="tline"><span class="p">adam@portfolio</span><span class="d">:</span><span class="y">~</span><span class="d">$</span> <span class="term-cur"></span></div>
+                </div>
             </div>
 
-            <div class="experience-entry" onclick="audio2.play();">
-                <h3 class="job-title">Programmer Assistant</h3>
-                <span class="company-details">York University, Faculty of Health Leadership & Learning Network - Toronto, ON | Sept. 2023 – Apr. 2024</span>
-                <ul class="job-description">
-                    <li>Developed a customer relationship management system using HTML/CSS, JavaScript, and PostgreSQL to track client information, reducing monthly costs by 50%.</li>
-                    <li>Automated course enrollment and payments using the Destiny API, eliminating manual data entry.</li>
-                    <li>Managed the Destiny Scraper plugin for HLLN’s website, enabling real-time data synchronization.</li>
-                </ul>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>I've been programming for over eight years, and I study Computer Science at <strong>York University</strong>. What pulls me toward software engineering is the chance to build things that actually help people.</p>
+                    <p>Outside of class I was president of the <strong>Computing Students' Hub</strong>, my university's biggest tech club, where we ran York's largest hackathon. Across five developer roles, most recently as an AI/ML developer at <strong>Kyndryl</strong>, I've grown as an engineer and as a teammate.</p>
+                    <p>I'm now looking for <span class="hl">new grad software engineering roles</span>. Reach out by <a href="mailto:adamstolnits@gmail.com">email</a> or on <a href="https://linkedin.com/in/adam-stolnits" target="_blank" rel="noopener">LinkedIn</a>.</p>
+                </div>
+                <div class="stats reveal">
+                    <div class="stat"><span class="num" data-count="8">0</span><span class="plus">+</span><span class="lbl">years coding</span></div>
+                    <div class="stat"><span class="num" data-count="5">0</span><span class="lbl">dev roles</span></div>
+                    <div class="stat"><span class="num" data-count="2000">0</span><span class="plus">+</span><span class="lbl">students reached</span></div>
+                    <div class="stat"><span class="num" data-count="500">0</span><span class="plus">+</span><span class="lbl">hackers hosted</span></div>
+                </div>
             </div>
-    
-            <div class="experience-entry" onclick="audio2.play();">
-                <h3 class="job-title">Web Developer</h3>
-                <span class="company-details">York University, Faculty of Liberal Arts & Professional Studies - Toronto, ON | Sept. 2022 – Sept. 2023</span>
-                <ul class="job-description">
-                    <li>Supported the development of various university web pages by creating and maintaining code, forms, APIs, themes, and plugins using Python, JavaScript, and HTML/CSS.</li>
-                    <li>Implemented a <a href="https://www.yorku.ca/laps/research/lgbtq2s-poverty/about/project-summary/" target="_blank" style="color: #ffffff">WordPress website</a> supporting a research project which received a $7 million grant.</li>
-                    <li>Optimized code on the faculty’s learning management system resulting in a speed-up of over 20%.</li>
-                </ul>
-            </div>
-    
-            <div class="experience-entry" onclick="audio2.play();">
-                <h3 class="job-title">President</h3>
-                <span class="company-details">Computing Students’ Hub - Toronto, ON | May 2023 – Apr. 2025</span>
-                <ul class="job-description">
-                    <li>Organized networking events, workshops, and tech conferences for more than 2000 students.</li>
-                    <li>Hosted the largest hackathon at York University, <a href="https://www.ctrlhackdel.com/" target="_blank" style="color: #ffffff">Ctrl+Hack+Del</a>, for over 500 students across Canada.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-    
+        </section>
 
-    <section id="projects" class="section">
-        <div class="container">
-            <h2>Projects</h2>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <a href="https://github.com/adamstol/loominal" target="_blank">
-                        <h3>Loominal</h3>
-                        <p>An AI powered onboarding platform made to help new hires get up to speed on tasks. Gathers context from GitHub commits, Slack messages, and Linear Tickets to provide instant answers with citations across all sources.</p>
-                        </a>
+        <!-- ============ RIGHT NOW ============ -->
+        <section id="now" class="section">
+            <h2 class="sec-title reveal"><span>RIGHT NOW</span></h2>
+            <div class="now-grid">
+                <article class="now-card fire-border reveal">
+                    <div class="now-head">
+                        <span class="now-icon"><svg viewBox="0 0 24 24"><path d="M4 20 L13 11 M11 5 L19 13 L22 10 L14 2 Z"/></svg></span>
+                        <span class="now-lab">BUILDING</span><span class="pulse"></span>
                     </div>
-                    <div class="project-card">
-                        <a href="https://github.com/adamstol/fourfit" target="_blank">
-                        <h3>FourFit</h3>
-                        <p>A web app that analyzes your clothing style and provides fashion suggestions using AI. Uses a 'For You' algorithm to recommend items based on your likes. Built with Flask, OpenAI API, and MongoDB.</p>
-                        </a>
+                    <h3>Throw Everything</h3>
+                    <p>a Twitch extension for interactive streams</p>
+                </article>
+                <article class="now-card fire-border reveal">
+                    <div class="now-head">
+                        <span class="now-icon"><svg viewBox="0 0 24 24"><path d="M3 4 H10 Q12 4 12 6 V21 Q12 19 10 19 H3 Z M21 4 H14 Q12 4 12 6 V21 Q12 19 14 19 H21 Z"/></svg></span>
+                        <span class="now-lab">LEARNING</span><span class="pulse"></span>
                     </div>
-                    <div class="project-card">
-                        <h3>Deb(AI)te</h3>
-                        <a href="https://github.com/adamstol/deb-ai-te" target="_blank">
-                        <p>Improve your debating skills using trained AI-driven characters with various personalities. Integrated speech-to-text via Amazon Polly and Transcribe. Used Cohere to train character models.</p>
-                        </a>
+                    <h3>C++ and SQL</h3>
+                    <p>going deeper on systems and data</p>
+                </article>
+                <article class="now-card fire-border reveal">
+                    <div class="now-head">
+                        <span class="now-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" class="fill"/></svg></span>
+                        <span class="now-lab">LOOKING FOR</span><span class="pulse"></span>
                     </div>
-                    <div class="project-card">
-                        <a href="https://github.com/adamstol/sustainify" target="_blank">
-                        <h3>Sustainify</h3>
-                        <p>A web app that tracks carbon footprint usage and provides AI-driven recommendations to reduce emissions. Comes with a friendly AI chatbot named Eco who will give you feedback. Built with Flask, OpenAI API, FireStore.</p>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="https://github.com/adamstol/piktocache" target="_blank">
-                        <h3>Piktocache</h3>
-                        <p>A web app that analyzes your clothing style and provides fashion suggestions using AI. Uses a 'For You' algorithm to recommend items based on your likes. Built with Flask, OpenAI API, and MongoDB.</p>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="https://github.com/adamstol/WTIOWordle-Bot" target="_blank">
-                        <h3>Wordle Bot</h3>
-                        <p>An interactive Discord bot that lets users play a Wordle clone. Players have six tries to guess a five-letter word through deduction, with color-coded hints for each guess. Built with a simple command to start the game.<br><br></p>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="https://github.com/adamstol/WTIOWeather-Bot" target="_blank">
-                        <h3>Weather App Bot</h3>
-                        <p>A Discord bot that provides live weather updates based on user input, using the OpenWeatherMap API. It supports temperature output in Celsius, Fahrenheit, or Kelvin. Available 24/7 on Discord.</p>
-                        </a>
-                    </div>
+                    <h3>new grad SWE roles</h3>
+                    <p>let's talk, links are below</p>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <h2>Languages</h2>
-            <div class="skills-grid">
-                <div class="skill" onclick="audio2.play();"><i class="python"></i>Python</div>
-                <div class="skill" onclick="audio2.play();"><i class="java"></i>Java</div>
-                <div class="skill" onclick="audio2.play();"><i class="c"></i>C</div>
-                <div class="skill" onclick="audio2.play();"><i class="css"></i>CSS</div>
-                <div class="skill" onclick="audio2.play();"><i class="html"></i>HTML</div>
-                <div class="skill" onclick="audio2.play();"><i class="sql"></i>SQL</div>
-            </div>
-        </div>
-    </section>
+        <!-- ============ EXPERIENCE ============ -->
+        <section id="experience" class="section">
+            <h2 class="sec-title reveal"><span>EXPERIENCE</span></h2>
 
-    <section id="skills" class="section">
-        <div class="container">
-            <h2>Skills</h2>
-            <div class="skills-grid">
-                <div class="skill" onclick="audio2.play();"><i class="flask"></i>Flask</div>
-                <div class="skill" onclick="audio2.play();"><i class="springboot"></i>Spring Boot</div>
-                <div class="skill" onclick="audio2.play();"><i class="postman"></i>Postman</div>
-                <div class="skill" onclick="audio2.play();"><i class="react"></i>React</div>
-                <div class="skill" onclick="audio2.play();"><i class="tensorflow"></i>TensorFlow</div>
-                <div class="skill" onclick="audio2.play();"><i class="pytorch"></i>PyTorch</div>
-                <div class="skill" onclick="audio2.play();"><i class="aws"></i>AWS</div>
-                <div class="skill" onclick="audio2.play();"><i class="nodejs"></i>Node.js</div>
-                <div class="skill" onclick="audio2.play();"><i class="mysql"></i>MySQL</div>
-                <div class="skill" onclick="audio2.play();"><i class="psql"></i>PostgreSQL</div>
-                <div class="skill" onclick="audio2.play();"><i class="azure"></i>Azure</div>
-                <div class="skill" onclick="audio2.play();"><i class="mongodb"></i>MongoDB</div>
-                <div class="skill" onclick="audio2.play();"><i class="firebase"></i>Firebase</div>
-                <div class="skill" onclick="audio2.play();"><i class="figma"></i>Figma</div>
-            </div>
-        </div>
-    </section>
+            <ol class="timeline">
+                <li class="job reveal">
+                    <div class="job-card">
+                        <div class="job-top">
+                            <h3>AI/ML Developer Intern</h3>
+                            <span class="date">Apr 2025 – Dec 2025</span>
+                        </div>
+                        <p class="org">Kyndryl <span>· Toronto, ON</span></p>
+                        <ul>
+                            <li>Streamlined application processes by integrating LLMs for document validation and data extraction using OCR models, Python, and Azure, speeding up the overall application process by <b>40%</b>.</li>
+                            <li>Built an application that consolidates multiple forms into a single template using Meta Llama, Python, TensorFlow, and PyTorch, improving operational efficiency by <b>66%</b>.</li>
+                            <li>Engineered internal management software with Python, PowerFx, and SQL to optimize hour allocation for <b>300+</b> workers and track high-potential deals across client companies.</li>
+                        </ul>
+                        <div class="tags"><span>Python</span><span>Azure</span><span>LLMs</span><span>PyTorch</span><span>SQL</span></div>
+                    </div>
+                </li>
 
-    <section id="contact" class="section">
-        <div class="container">
-            <h2>Contact</h2>
-            <p>Feel free to reach out to me at <a href="mailto:adamstolnits@gmail.com">adamstolnits@gmail.com</a> or connect via my social links below.</p>
-            <div class="social-links a">
-                <a href="https://github.com/adamstol" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub Logo" style="width:60px; height:60px;"></a>
-                <a href="https://linkedin.com/in/adam-stolnits" target="_blank"> <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn Logo" style="width:60px; height:60px;"></a>
+                <li class="job reveal">
+                    <div class="job-card">
+                        <div class="job-top">
+                            <h3>Software Engineer Intern</h3>
+                            <span class="date">Sep 2024 – Apr 2025</span>
+                        </div>
+                        <p class="org">Kyndryl <span>· Toronto, ON</span></p>
+                        <ul>
+                            <li>Engineered internal employee management software using PowerFx and SQL to optimize hour allocation for <b>300+</b> workers across client companies.</li>
+                            <li>Integrated Python features to handle high-potential deals, boosting closing accuracy by <b>40%</b>.</li>
+                            <li>Improved threat analysis processes using Sentinel, cutting SOC incident response times by <b>25%</b>.</li>
+                        </ul>
+                        <div class="tags"><span>Python</span><span>PowerFx</span><span>SQL</span><span>Sentinel</span></div>
+                    </div>
+                </li>
+
+                <li class="job reveal">
+                    <div class="job-card">
+                        <div class="job-top">
+                            <h3>Software Engineer Intern</h3>
+                            <span class="date">May 2024 – Sep 2024</span>
+                        </div>
+                        <p class="org">goeasy <span>· Mississauga, ON</span></p>
+                        <ul>
+                            <li>Automated approved-loan emails through Salesforce Marketing Cloud using Java and Spring Boot, reaching over <b>1,000,000</b> Canadians.</li>
+                            <li>Created a client API to securely store data in Microsoft SQL databases for over <b>50,000</b> mobile users.</li>
+                            <li>Built a validation framework in Java that improved input data accuracy by <b>30%</b> across all goeasy services.</li>
+                            <li>Helped design HTML/CSS email templates for payment receipts.</li>
+                        </ul>
+                        <div class="tags"><span>Java</span><span>Spring Boot</span><span>MS SQL</span><span>Salesforce</span></div>
+                    </div>
+                </li>
+
+                <li class="job reveal">
+                    <div class="job-card">
+                        <div class="job-top">
+                            <h3>Programmer Assistant</h3>
+                            <span class="date">Sep 2023 – Apr 2024</span>
+                        </div>
+                        <p class="org">York University <span>· Health Leadership &amp; Learning Network</span></p>
+                        <ul>
+                            <li>Developed a CRM using HTML/CSS, JavaScript, and PostgreSQL to track client information, cutting monthly costs by <b>50%</b>.</li>
+                            <li>Automated course enrollment and payments with the Destiny API, eliminating manual data entry.</li>
+                            <li>Managed the Destiny Scraper plugin for HLLN's website, enabling real-time data synchronization.</li>
+                        </ul>
+                        <div class="tags"><span>JavaScript</span><span>PostgreSQL</span><span>REST APIs</span></div>
+                    </div>
+                </li>
+
+                <li class="job reveal">
+                    <div class="job-card">
+                        <div class="job-top">
+                            <h3>Web Developer</h3>
+                            <span class="date">Sep 2022 – Sep 2023</span>
+                        </div>
+                        <p class="org">York University <span>· Liberal Arts &amp; Professional Studies</span></p>
+                        <ul>
+                            <li>Built and maintained code, forms, APIs, themes, and plugins for university web pages using Python, JavaScript, and HTML/CSS.</li>
+                            <li>Implemented a <a href="https://www.yorku.ca/laps/research/lgbtq2s-poverty/about/project-summary/" target="_blank" rel="noopener">WordPress website</a> supporting a research project that received a <b>$7 million</b> grant.</li>
+                            <li>Optimized code on the faculty's learning management system for a speed-up of over <b>20%</b>.</li>
+                        </ul>
+                        <div class="tags"><span>Python</span><span>JavaScript</span><span>WordPress</span></div>
+                    </div>
+                </li>
+
+                <li class="job reveal">
+                    <div class="job-card">
+                        <div class="job-top">
+                            <h3>President</h3>
+                            <span class="date">May 2023 – Apr 2025</span>
+                        </div>
+                        <p class="org">Computing Students' Hub <span>· Toronto, ON</span></p>
+                        <ul>
+                            <li>Organized networking events, workshops, and tech conferences for more than <b>2,000</b> students.</li>
+                            <li>Hosted York University's largest hackathon, <a href="https://www.ctrlhackdel.com/" target="_blank" rel="noopener">Ctrl+Hack+Del</a>, for over <b>500</b> students from across Canada.</li>
+                        </ul>
+                        <div class="tags"><span>Leadership</span><span>Events</span><span>Community</span></div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section id="projects" class="section">
+            <h2 class="sec-title reveal"><span>PROJECTS</span></h2>
+            <div class="project-grid">
+                <a class="project fire-border reveal" href="https://github.com/adamstol/loominal" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/loominal</span><span class="arrow">↗</span></div>
+                    <h3>Loominal</h3>
+                    <p>An AI-powered onboarding platform that helps new hires get up to speed. Pulls context from GitHub commits, Slack messages, and Linear tickets to give instant answers with citations across every source.</p>
+                    <div class="tags"><span>AI</span><span>RAG</span><span>Integrations</span></div>
+                </a>
+                <a class="project fire-border reveal" href="https://github.com/adamstol/fourfit" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/fourfit</span><span class="arrow">↗</span></div>
+                    <h3>FourFit</h3>
+                    <p>A web app that analyzes your clothing style and gives AI fashion suggestions, with a "For You" algorithm that recommends items based on your likes.</p>
+                    <div class="tags"><span>Flask</span><span>OpenAI API</span><span>MongoDB</span></div>
+                </a>
+                <a class="project fire-border reveal" href="https://github.com/adamstol/deb-ai-te" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/deb-ai-te</span><span class="arrow">↗</span></div>
+                    <h3>Deb(AI)te</h3>
+                    <p>Sharpen your debating skills against AI characters with distinct personalities. Speech-to-text through Amazon Polly and Transcribe, with character models trained on Cohere. Built at Hack the North 2024.</p>
+                    <div class="tags"><span>Cohere</span><span>AWS</span><span>Speech</span></div>
+                </a>
+                <a class="project fire-border reveal" href="https://github.com/adamstol/sustainify" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/sustainify</span><span class="arrow">↗</span></div>
+                    <h3>Sustainify</h3>
+                    <p>Tracks your carbon footprint and gives AI recommendations to cut emissions, with a friendly chatbot named Eco who gives you feedback.</p>
+                    <div class="tags"><span>Flask</span><span>OpenAI API</span><span>Firestore</span></div>
+                </a>
+                <a class="project fire-border reveal" href="https://github.com/adamstol/piktocache" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/piktocache</span><span class="arrow">↗</span></div>
+                    <h3>Piktocache</h3>
+                    <p>PictoChat meets geocaching. A browser chat for people on the same network: leave messages and drawings behind for strangers to discover, or chat with whoever's nearby. Built at Hack the North 2023.</p>
+                    <div class="tags"><span>Firebase</span><span>JavaScript</span><span>Webpack</span></div>
+                </a>
+                <a class="project fire-border reveal" href="https://github.com/adamstol/WTIOWordle-Bot" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/wordle-bot</span><span class="arrow">↗</span></div>
+                    <h3>Wordle Bot</h3>
+                    <p>A Discord bot for playing a Wordle clone right in chat: six tries to guess a five-letter word, with color-coded hints after each guess.</p>
+                    <div class="tags"><span>Discord</span><span>Python</span></div>
+                </a>
+                <a class="project fire-border reveal" href="https://github.com/adamstol/WTIOWeather-Bot" target="_blank" rel="noopener">
+                    <div class="proj-head"><span class="folder">~/weather-bot</span><span class="arrow">↗</span></div>
+                    <h3>Weather Bot</h3>
+                    <p>A Discord bot serving live weather from the OpenWeatherMap API, in Celsius, Fahrenheit, or Kelvin. Online 24/7.</p>
+                    <div class="tags"><span>Discord</span><span>OpenWeatherMap</span></div>
+                </a>
+                <a class="project project-more reveal" href="https://github.com/adamstol?tab=repositories" target="_blank" rel="noopener">
+                    <span class="more-cmd">$ ls ~/github</span>
+                    <span class="more-txt">see everything else ↗</span>
+                </a>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- ============ STACK ============ -->
+        <section id="stack" class="section">
+            <h2 class="sec-title reveal"><span>TOOLBOX</span></h2>
+            <div class="stack-group reveal">
+                <p class="stack-lab">LANGUAGES</p>
+                <div class="chips">
+                    <span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">SQL</span><span class="chip">HTML/CSS</span><span class="chip">LaTeX</span>
+                </div>
+            </div>
+            <div class="stack-group reveal">
+                <p class="stack-lab">FRAMEWORKS &amp; LIBRARIES</p>
+                <div class="chips">
+                    <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Flask</span><span class="chip">Spring Boot</span><span class="chip">Tailwind</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span>
+                </div>
+            </div>
+            <div class="stack-group reveal">
+                <p class="stack-lab">CLOUD, DATA &amp; TOOLS</p>
+                <div class="chips">
+                    <span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Google Cloud</span><span class="chip">Docker</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Firebase</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Postman</span><span class="chip">Figma</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="section">
+            <h2 class="sec-title reveal"><span>LET'S TALK</span></h2>
+            <p class="contact-lead reveal">Hiring for new grad roles, or building something interesting? My inbox is open.</p>
+            <div class="contact-btns reveal">
+                <a class="pill" href="mailto:adamstolnits@gmail.com">
+                    <svg viewBox="0 0 24 24" class="ic"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6.5 L12 13 L21 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    EMAIL
+                </a>
+                <a class="pill" href="https://linkedin.com/in/adam-stolnits" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 26 26" class="ic"><rect width="26" height="26" rx="5" fill="#0a66c2"/><rect x="5" y="10" width="4" height="11" fill="#fff"/><circle cx="7" cy="6" r="2.4" fill="#fff"/><path d="M12 10h4v1.6c.7-1.2 2-1.9 3.5-1.9 2.6 0 3.5 1.7 3.5 4.3V21h-4v-6.2c0-1.3-.4-2.1-1.5-2.1s-1.5.9-1.5 2.1V21h-4z" fill="#fff"/></svg>
+                    LINKEDIN
+                </a>
+                <a class="pill" href="https://github.com/adamstol" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 16 16" class="ic"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    GITHUB
+                </a>
+                <a class="pill" href="https://leetcode.com/astol/" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" class="ic"><path fill="#ffa116" d="M13.48 0a1.37 1.37 0 0 0-.96.44L7.12 6.21l-2.94 3.15a5.6 5.6 0 0 0-1.2 2.07 5.9 5.9 0 0 0-.1 2.86 5.8 5.8 0 0 0 1.6 2.83l4.33 4.35a5.86 5.86 0 0 0 8.2.07l2.6-2.53a1.37 1.37 0 1 0-1.91-1.98l-2.6 2.53a3.12 3.12 0 0 1-4.37-.04l-4.33-4.35a3.05 3.05 0 0 1-.06-4.22l2.92-3.14 5.4-5.77A1.37 1.37 0 0 0 13.48 0z"/><path fill="#fafaf9" d="M19.2 13.53a1.37 1.37 0 0 0 0-2.74H10.3a1.37 1.37 0 0 0 0 2.74z"/></svg>
+                    LEETCODE
+                </a>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2024 Adam's Portfolio. All Rights Reserved.</p>
-        </div>
+        <div class="footer-glow" aria-hidden="true"></div>
+        <p class="foot-cmd"><span class="p">adam@portfolio</span><span class="d">:</span><span class="y">~</span><span class="d">$</span> exit</p>
+        <p class="foot-copy">&copy; <span id="year">2026</span> Adam Stolnits · forged with HTML, CSS &amp; JS</p>
     </footer>
 
     <script src="script.js"></script>
