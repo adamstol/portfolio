@@ -335,8 +335,9 @@ header, main, footer { position: relative; z-index: 2; }
 .about-text a { color: var(--amber); border-bottom: 1px dashed rgba(251, 191, 36, .5); }
 .about-text a:hover { color: var(--orange); border-bottom-color: var(--orange); }
 .hl {
-    color: var(--text); font-weight: 600;
-    background: linear-gradient(transparent 62%, rgba(249, 115, 22, .35) 62%);
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--amber), var(--orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
